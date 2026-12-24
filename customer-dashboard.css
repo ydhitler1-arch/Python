@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+header {
+  padding: 28px clamp(18px, 5vw, 64px);
+  color: white;
+  background: #172b4d;
+}
+
+header h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); }
+header p { margin: 0; color: #d7e2f2; }
+
+main { max-width: 1200px; margin: 24px auto; padding: 0 18px 36px; }
+
+.toolbar, .panel, .stat {
+  background: white;
+  border: 1px solid #dfe5ee;
+  border-radius: 10px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  padding: 16px;
+}
+
+.toolbar label { display: grid; flex: 1 1 220px; gap: 6px; font-size: 13px; font-weight: 600; }
+input, select { min-height: 38px; padding: 8px 10px; border: 1px solid #bbc6d5; border-radius: 6px; font: inherit; }
+#load-status { flex: 1 1 100%; margin: 0; color: #526179; font-size: 13px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.stat { padding: 16px; }
+.stat span { display: block; color: #5b687c; font-size: 13px; }
+.stat strong { display: block; margin-top: 6px; font-size: 24px; }
+
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.panel { min-width: 0; padding: 18px; }
+.panel h2 { margin: 0 0 14px; font-size: 18px; }
+.bar-row { display: grid; grid-template-columns: minmax(90px, 130px) 1fr 54px; align-items: center; gap: 9px; margin: 10px 0; font-size: 12px; }
+.bar-track { height: 14px; overflow: hidden; background: #edf1f7; border-radius: 3px; }
+.bar { height: 100%; background: #315ee8; }
+.bar-value { text-align: right; color: #526179; font-variant-numeric: tabular-nums; }
+
+.table-heading { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.table-heading p { color: #5b687c; font-size: 13px; }
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #e8ecf2; white-space: nowrap; }
+th { color: #45536b; background: #f7f9fc; }
+
+@media (max-width: 720px) {
+  .stats { grid-template-columns: 1fr; }
+  .charts { grid-template-columns: 1fr; }
+}

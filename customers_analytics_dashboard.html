@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShopKart customer analytics</title>
+    <link rel="stylesheet" href="customer-dashboard.css">
+    <script src="customer-dashboard.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Customer analytics</h1>
+      <p>Explore the local synthetic customer dataset by city, signup month, and customer details.</p>
+    </header>
+    <main>
+      <section class="toolbar" aria-label="Customer data controls">
+        <label for="customers-file">Load customer CSV
+          <input id="customers-file" type="file" accept=".csv,text/csv">
+        </label>
+        <label for="customer-search">Search customers
+          <input id="customer-search" type="search" placeholder="ID, name, or email">
+        </label>
+        <label for="city-filter">City
+          <select id="city-filter"><option value="">All cities</option></select>
+        </label>
+        <p id="load-status" role="status">Loading the local customer data…</p>
+      </section>
+
+      <section class="stats" aria-label="Customer summary">
+        <article class="stat"><span>Total customers</span><strong id="customer-total">0</strong></article>
+        <article class="stat"><span>Cities</span><strong id="city-total">0</strong></article>
+        <article class="stat"><span>Matching customers</span><strong id="matching-total">0</strong></article>
+      </section>
+
+      <section class="charts">
+        <article class="panel"><h2>Customers by city</h2><div id="city-chart"></div></article>
+        <article class="panel"><h2>Signups by month</h2><div id="signup-chart"></div></article>
+      </section>
+
+      <section class="panel">
+        <div class="table-heading">
+          <h2>Customer records</h2>
+          <p id="table-count">Load a customer CSV to view records.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>City</th><th>Signup date</th></tr></thead>
+            <tbody id="customer-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

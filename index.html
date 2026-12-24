@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShopKart analytics workspace</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">ShopKart analytics</a>
+      <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="order-analysis-dashboard.html">Orders</a>
+        <a href="customers_analytics_dashboard.html">Customers</a>
+        <a href="shopkart_data/order_analytics.png">Spark report</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">LOCAL SAMPLE PROJECT</p>
+        <h1>Order and customer analytics</h1>
+        <p>Explore deterministic synthetic data and run the PySpark analysis locally. No remote service or database is required.</p>
+      </section>
+      <section class="project-grid" aria-label="Project tools">
+        <article>
+          <h2>Order dashboard</h2>
+          <p>Filter 10,000 sample orders, review summary metrics, and export matching records.</p>
+          <a href="order-analysis-dashboard.html">Open order dashboard</a>
+        </article>
+        <article>
+          <h2>Customer dashboard</h2>
+          <p>Search local customer records and explore city distribution and signup trends.</p>
+          <a href="customers_analytics_dashboard.html">Open customer dashboard</a>
+        </article>
+        <article>
+          <h2>PySpark analytics</h2>
+          <p>Generate linked CSV/JSONL files, load them with Spark, and create the order analytics image.</p>
+          <code>python generate_shopkart_data.py</code>
+          <code>python shopkart_data/analyze_shopkart.py</code>
+        </article>
+      </section>
+      <p class="local-note">All sample data uses fictional records and reserved <code>example.com</code> email addresses.</p>
+    </main>
+  </body>
+</html>

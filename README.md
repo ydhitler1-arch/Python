@@ -9,6 +9,7 @@ Open [`order-analysis-dashboard.html`](order-analysis-dashboard.html) in a moder
 ## Sample data
 
 The dashboard creates 10,000 deterministic synthetic orders dated from January 1 through December 31, 2025. The data is illustrative and does not represent actual customers or transactions. Reloading the dashboard produces the same records.
+The matching CSV used by PySpark is stored locally at [`shopkart_data/orders.csv`](shopkart_data/orders.csv).
 
 Each order includes:
 
@@ -36,3 +37,45 @@ Each order includes:
 - Reset filters to the full 2025 sample.
 
 The metrics, charts, and table update together as filters change. Currency is shown in USD.
+
+## Local ShopKart data project
+
+The `shopkart_data` folder contains linked synthetic customer, product, order, order-item, and event files. Regenerate those files, the 10,000-row customer profile CSV, and the root-level convenience copy of `orders.csv` with:
+
+```shell
+python generate_shopkart_data.py
+```
+
+Install the local Python dependencies and run the PySpark analysis:
+
+```shell
+pip install -r requirements.txt
+python shopkart_data/analyze_shopkart.py
+python spark_customer_analytics.py
+python load_shopkart_data.py
+```
+
+The order analysis prints monthly revenue, order counts by status, and category revenue, then saves `shopkart_data/order_analytics.png`. The customer analysis summarizes activity by city, signup month, and customer. Add `--keep-alive` to either Spark analysis or the loader to leave Spark running for its web UI at `http://localhost:4040`.
+
+Open `index.html` for project links. The customer dashboard can load `customers_10000.csv` automatically when served locally with `python -m http.server 8000` and opened at `http://localhost:8000/customers_analytics_dashboard.html`; when opened directly from disk, choose the CSV with the file picker. Validate its email addresses with `python email_validator.py`; check one address with `python email_validator.py --email name@example.com`.
+
+Run `python scripts/validate_shopkart.py` to check the linked sample data. See [`docs/ORDER_ANALYTICS.md`](docs/ORDER_ANALYTICS.md) for setup, data semantics, and analysis instructions, and [`docs/data-dictionary.md`](docs/data-dictionary.md) for the file schemas.
+
+Create a separate monthly delivered-orders chart with:
+
+```shell
+python shopkart_analysis.py
+```
+
+The script reads `shopkart_data/orders.csv` and saves `monthly_delivered_orders.png`. Run `python -m unittest test_email_validator.py` for the email-validator unit tests.
+
+## Load the CSV with PySpark
+
+With Python 3.10+ and Java 17+ installed, install PySpark and run the loader from the project root:
+
+```shell
+pip install pyspark
+python load_orders.py
+```
+
+The standalone loader reads `shopkart_data/orders.csv`, prints the inferred schema and record count, displays the first 20 rows, and aggregates monthly revenue, order counts by status, and revenue by product category. To keep Spark running while viewing its web UI at `http://localhost:4040`, run `python load_orders.py --keep-alive` and stop the process when finished.
